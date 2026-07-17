@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Simples</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+        .calculator {
+            background-color: #1e1e24;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+            width: 300px;
+        }
+        #display {
+            width: 100%;
+            height: 50px;
+            background-color: #3a3a43;
+            border: none;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            color: #fff;
+            font-size: 1.5rem;
+            text-align: right;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        button {
+            padding: 15px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #e0e0e0;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #d4d4d4;
+        }
+        button.operator {
+            background-color: #ff9f0a;
+            color: white;
+        }
+        button.operator:hover {
+            background-color: #cc7f08;
+        }
+        button.clear {
+            background-color: #ff3b30;
+            color: white;
+            grid-column: span 2;
+        }
+        button.clear:hover {
+            background-color: #d32f2f;
+        }
+        button.equal {
+            background-color: #34c759;
+            color: white;
+            grid-column: span 2;
+        }
+        button.equal:hover {
+            background-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" readonly value="0">
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button class="operator" onclick="appendOperator('/')">/</button>
+        <button class="operator" onclick="appendOperator('*')">*</button>
+        
+        <button onclick="appendNumber('7')">7</button>
+        <button onclick="appendNumber('8')">8</button>
+        <button onclick="appendNumber('9')">9</button>
+        <button class="operator" onclick="appendOperator('-')">-</button>
+        
+        <button onclick="appendNumber('4')">4</button>
+        <button onclick="appendNumber('5')">5</button>
+        <button onclick="appendNumber('6')">6</button>
+        <button class="operator" onclick="appendOperator('+')">+</button>
+        
+        <button onclick="appendNumber('1')">1</button>
+        <button onclick="appendNumber('2')">2</button>
+        <button onclick="appendNumber('3')">3</button>
+        <button class="equal" onclick="calculate()">=</button>
+        
+        <button onclick="appendNumber('0')" style="grid-column: span 2;">0</button>
+        <button onclick="appendNumber('.')">.</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+    let currentInput = '0';
+    let resetOnNextInput = false;
+
+    function updateDisplay() {
+        display.value = currentInput;
+    }
+
+    function appendNumber(number) {
+        if (currentInput === '0' || resetOnNextInput) {
+            currentInput = number;
+            resetOnNextInput = false;
+        } else {
+            currentInput += number;
+        }
+        updateDisplay();
+    }
+
+    function appendOperator(operator) {
+        resetOnNextInput = false;
+        // Evita adicionar operadores seguidos
+        const lastChar = currentInput.slice(-1);
+        if (['+', '-', '*', '/'].includes(lastChar)) {
+            currentInput = currentInput.slice(0, -1) + operator;
+        } else {
+            currentInput += operator;
+        }
+        updateDisplay();
+    }
+
+    function clearDisplay() {
+        currentInput = '0';
+        updateDisplay();
+    }
+
+    function calculate() {
+        try {
+            // eval() é usado aqui para simplificar o exemplo da calculadora
+            let result = eval(currentInput);
+            
+            // Lida com divisão por zero
+            if (result === Infinity || result === -Infinity) {
+                currentInput = 'Erro';
+            } else {
+                currentInput = String(result);
+            }
+            resetOnNextInput = true;
+        } catch (error) {
+            currentInput = 'Erro';
+        }
+        updateDisplay();
+    }
+</script>
+
+</body>
+</html>
